@@ -1,0 +1,29 @@
+target: all
+multitenancy_enabled: false
+server:
+  http_listen_port: 9009
+common:
+  storage:
+    backend: filesystem
+    filesystem:
+      dir: /data
+blocks_storage:
+  backend: filesystem
+  filesystem:
+    dir: /data/blocks
+  tsdb:
+    dir: /data/tsdb
+  bucket_store:
+    sync_dir: /data/tsdb-sync
+compactor:
+  data_dir: /data/compactor
+ingester:
+  ring:
+    replication_factor: 1
+ruler:
+  rule_path: /data/ruler-work
+  alertmanager_url: http://localhost:9009/alertmanager
+ruler_storage:
+  backend: filesystem
+  filesystem:
+    dir: /data/ruler-storage

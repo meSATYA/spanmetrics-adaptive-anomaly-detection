@@ -1,0 +1,43 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: adaptive-span-metrics
+    folder: Observability
+    interval: 10s
+    rules:
+      - uid: adaptive-span-p95-breach
+        title: Sustained adaptive p95 latency anomaly
+        condition: C
+        for: 10s
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: "{{ $labels.service }} {{ $labels.operation }} exceeds its adaptive p95 range"
+          runbook_url: "https://example.invalid/runbooks/adaptive-span-anomaly"
+        labels:
+          severity: warning
+          detector: adaptive-span-mad
+        data:
+          - refId: A
+            queryType: ""
+            relativeTimeRange: {from: 30, to: 0}
+            datasourceUid: mimir
+            model:
+              expr: "max_over_time(span_metric_breach{environment=\"prod\",metric=\"p95_ms\"}[20s])"
+              instant: true
+              interval: ""
+              refId: A
+          - refId: C
+            queryType: ""
+            relativeTimeRange: {from: 0, to: 0}
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              conditions:
+                - type: query
+                  evaluator: {type: gt, params: [0]}
+                  operator: {type: and}
+                  query: {params: [A]}
+                  reducer: {type: last, params: []}
+              refId: C

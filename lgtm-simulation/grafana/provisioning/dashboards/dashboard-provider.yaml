@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Adaptive span metrics
+    orgId: 1
+    folder: Observability
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

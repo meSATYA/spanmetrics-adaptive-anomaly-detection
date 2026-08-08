@@ -1,0 +1,25 @@
+receivers:
+  otlp:
+    protocols:
+      grpc: {}
+      http: {}
+connectors:
+  spanmetrics:
+    histogram:
+      explicit:
+        buckets: [0.01s, 0.05s, 0.1s, 0.25s, 0.5s, 1s, 2.5s, 5s]
+    dimensions:
+      - name: http.route
+exporters:
+  otlphttp/tempo:
+    endpoint: http://tempo:4318
+  prometheusremotewrite/mimir:
+    endpoint: http://mimir:9009/api/v1/push
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [otlphttp/tempo, spanmetrics]
+    metrics:
+      receivers: [spanmetrics]
+      exporters: [prometheusremotewrite/mimir]
