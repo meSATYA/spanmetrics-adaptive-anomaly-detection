@@ -113,6 +113,8 @@ metric simulator, a dashboard, and a Grafana-managed sustained-anomaly rule.
 It is the quickest way to see the learned prediction interval and alert
 lifecycle end to end.
 
+![Grafana dashboard simulation](grafana_dashboard_simulation.png)
+
 ## Example
 
 ```python
